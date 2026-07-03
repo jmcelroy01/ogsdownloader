@@ -69,12 +69,14 @@ def main(args: argparse.Namespace):
         config['DEFAULT']['client_secret'] = 'eAeq0D4CB9akF9WNpYZmYk8ZfrtpqfTV5TuerNa006dR5BdcYrMxnBPAN4Y2m9B4NR3DIT0'\
                                              'w3A1BqlJIOZXyIa8M32kIsg2q85HxsnWit5nYyHv9CeZafk5NLtww7iNq'
 
-    if not config.has_option('DEFAULT', 'username') and not args.username and not args.unauthorised:
+    if not config.has_option('DEFAULT', 'username') and not args.username:
         if args.interactive:
             config['DEFAULT']['username'] = input('Pleas enter YOUR username: ')
         else:
             logger.error('Cannot proceed without a username to log in as')
             sys.exit(1)
+    if args.username:
+        config['DEFAULT']['username'] = args.username
     if all([
         not config.has_option('DEFAULT', 'refresh_token'),
         not config.has_option('DEFAULT', 'authorisation_token'),
@@ -93,7 +95,7 @@ def main(args: argparse.Namespace):
             config.set('DEFAULT', 'authorisation_token', tokens[0])
 
     player = Player(config, args.sleep)
-    if not args.authorised:
+    if args.authorised:
         player.load_tokens()
         logger.debug('Tokens loaded')
     for user in args.user_id:
