@@ -73,8 +73,15 @@ class Player:
         games = [Game(d) for d in data]
         logger.info(f'Found {len(games)} games for user id {user_id}')
         for g in games:
-            sgf_file = self.make_request(g.sgf_link)
             file_path = Path(destination, g.generate_filename(format_string))
+            if file_path.exists():
+                logger.debug(f'Skipping {file_path}, already downloaded')
+                continue
+            try:
+                sgf_file = self.make_request(g.sgf_link)
+            except OGSDownloaderException as e:
+                logger.warning(f'Could not download {g.sgf_link}: {e} — skipping')
+                continue
             with open(file_path, 'wb') as file:
                 file.write(sgf_file.content)
             logger.info(f'Wrote file to {file_path}')
