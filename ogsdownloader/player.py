@@ -27,8 +27,11 @@ class Player:
         self.sleep_time = sleep
 
     def load_tokens(self):
-        self.refresh_token = self.config['DEFAULT']['refresh_token']
-        self.authorisation_token = self.config['DEFAULT']['authorisation_token']
+    def load_tokens(self):
+        if self.config.has_option('DEFAULT', 'refresh_token'):
+            self.refresh_token = self.config['DEFAULT']['refresh_token']
+        if self.config.has_option('DEFAULT', 'authorisation_token'):
+            self.authorisation_token = self.config['DEFAULT']['authorisation_token']
 
     def get_user_data_from_id(self, user_id: int) -> dict:
         response = self.make_request(f'http://online-go.com/api/v1/players/{user_id}/')
