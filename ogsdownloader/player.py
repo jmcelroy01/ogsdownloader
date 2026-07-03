@@ -93,6 +93,6 @@ class Player:
             self.authorisation_token = new_tokens[0]
             headers['Authorization'] = f'Bearer {self.authorisation_token}'
             response = requests.get(url, headers=headers)
-            if response != 200:
+            if response.status_code != 200:
                 raise OGSDownloaderException(f'Failed to get {url}; status code {response.status_code}')
         return response
